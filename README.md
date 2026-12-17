@@ -1,59 +1,53 @@
-# TaskmasterFrontend
+# TaskMaster
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.4.
+Angular client for **TaskMaster**, a gamified to-do app: complete your daily tasks and missions to earn XP and coins, level up, unlock achievements and buy equipment that boosts your rewards.
 
-## Development server
+Final project of my Web Application Development degree (DAW, 2025). The REST API lives in **[TaskMasterBackend](https://github.com/mariotama/TaskMasterBackend)**.
 
-To start a local development server, run:
+![Angular](https://img.shields.io/badge/Angular-19-DD0031?logo=angular) ![NgRx](https://img.shields.io/badge/NgRx-BA2BD2?logo=ngrx) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
 
-```bash
-ng serve
+<!-- Add 2 or 3 screenshots here: dashboard, tasks and shop -->
+
+## Features
+
+- Register and login, with protected routes and JWT stored and sent automatically.
+- **Dashboard** with level, XP progress bar and coins.
+- **Tasks:** create, edit, complete and delete daily tasks and missions.
+- **Shop:** buy equipment and equip it from your inventory.
+- **Achievements** page with your progress.
+- Level-up notifications.
+
+## Architecture
+
+```
+src/app/
+├── core/       auth (guard, token and auth services) and HTTP interceptors
+│               (API base URL, JWT, error handling, response transform)
+├── store/      NgRx state for authentication (actions, reducer, effects)
+├── features/   auth · dashboard · tasks · shop · achievements (lazy-loaded routes)
+└── shared/     models, services, validators and reusable components
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run locally
 
-## Code scaffolding
+Requirements: Node.js 20+ and the [backend](https://github.com/mariotama/TaskMasterBackend) running on port 3000.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+1. Point `apiUrl` in `src/environments/environment.ts` to `http://localhost:3000/api/v1`.
+2. Then:
 
 ```bash
-ng generate --help
+npm install
+npx ng serve
 ```
 
-## Building
+Open `http://localhost:4200`.
 
-To build the project run:
+## Tests
 
 ```bash
-ng build
+npx ng test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Status
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The project was deployed on Railway for the degree presentation. The public demo is currently offline. Run it locally with the steps above.
